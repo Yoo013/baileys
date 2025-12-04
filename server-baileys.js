@@ -7,6 +7,7 @@ import qrcode from 'qrcode-terminal';
 
 const app = express();
 const PORT = 3333;
+const HOST = '0.0.0.0'; // 👈 TAMBAH INI - Listen di semua network interface
 
 app.use(cors());
 app.use(bodyParser.json());
@@ -118,7 +119,10 @@ app.post('/api/:session/logout', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🚀 Server running on http://localhost:${PORT}`);
+// 👇 UBAH INI - Listen di semua network interface
+app.listen(PORT, HOST, () => {
+  console.log(`\n🚀 Server running on:`);
+  console.log(`   - Local:   http://localhost:${PORT}`);
+  console.log(`   - Network: http://192.168.x.x:${PORT}`); // Ganti dengan IP lokal kamu
   console.log('💚 FREE FOREVER - No limits, No subscriptions!\n');
 });
